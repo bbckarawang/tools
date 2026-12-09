@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBC Classroom Teaching Hub</title>
+  <style>
+    :root {
+      --primary: #EE1C25;
+      --primary-dark: #C4121A;
+      --primary-light: #FFF0F1;
+      --primary-border: #F8C4C7;
+      --banner-grad: linear-gradient(135deg, #EE1C25 0%, #B81018 100%);
+      --bg-main: #F4F5F7;
+      --surface: #FFFFFF;
+      --text-primary: #18181B;
+      --text-secondary: #52525B;
+      --border-subtle: #E4E4E7;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(238, 28, 37, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    /* 8 Theme Presets */
+    [data-theme="midnight"] {
+      --primary: #EE1C25;
+      --primary-dark: #FF3B44;
+      --primary-light: #2E1518;
+      --primary-border: #5C2227;
+      --banner-grad: linear-gradient(135deg, #EE1C25 0%, #8E0C12 100%);
+      --bg-main: #0F172A;
+      --surface: #1E293B;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: #334155;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="ocean"] {
+      --primary: #0284C7;
+      --primary-dark: #0369A1;
+      --primary-light: #E0F2FE;
+      --primary-border: #BAE6FD;
+      --banner-grad: linear-gradient(135deg, #0284C7 0%, #1E3A8A 100%);
+      --bg-main: #F0F9FF;
+      --surface: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --border-subtle: #CBD5E1;
+      --shadow-md: 0 8px 24px rgba(2, 132, 199, 0.14);
+    }
+
+    [data-theme="emerald"] {
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-light: #ECFDF5;
+      --primary-border: #A7F3D0;
+      --banner-grad: linear-gradient(135deg, #059669 0%, #064E3B 100%);
+      --bg-main: #F2FBF7;
+      --surface: #FFFFFF;
+      --text-primary: #111827;
+      --text-secondary: #4B5563;
+      --border-subtle: #D1FAE5;
+      --shadow-md: 0 8px 24px rgba(5, 150, 105, 0.14);
+    }
+
+    [data-theme="royal"] {
+      --primary: #6D28D9;
+      --primary-dark: #5B21B6;
+      --primary-light: #F5F3FF;
+      --primary-border: #DDD6FE;
+      --banner-grad: linear-gradient(135deg, #6D28D9 0%, #312E81 100%);
+      --bg-main: #F8F7FF;
+      --surface: #FFFFFF;
+      --text-primary: #1E1B4B;
+      --text-secondary: #52525B;
+      --border-subtle: #E4E4E7;
+      --shadow-md: 0 8px 24px rgba(109, 40, 217, 0.14);
+    }
+
+    [data-theme="sunset"] {
+      --primary: #EA580C;
+      --primary-dark: #C2410C;
+      --primary-light: #FFF7ED;
+      --primary-border: #FED7AA;
+      --banner-grad: linear-gradient(135deg, #F97316 0%, #B91C1C 100%);
+      --bg-main: #FFFBF7;
+      --surface: #FFFFFF;
+      --text-primary: #1C1917;
+      --text-secondary: #57534E;
+      --border-subtle: #E7E5E4;
+      --shadow-md: 0 8px 24px rgba(234, 88, 12, 0.14);
+    }
+
+    [data-theme="cyberpunk"] {
+      --primary: #D946EF;
+      --primary-dark: #C026D3;
+      --primary-light: #2A1436;
+      --primary-border: #581C87;
+      --banner-grad: linear-gradient(135deg, #C026D3 0%, #4F46E5 100%);
+      --bg-main: #090D16;
+      --surface: #131B2E;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: #26334D;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 10px 28px rgba(217, 70, 239, 0.22);
+    }
+
+    [data-theme="espresso"] {
+      --primary: #B45309;
+      --primary-dark: #92400E;
+      --primary-light: #FEF3C7;
+      --primary-border: #FDE68A;
+      --banner-grad: linear-gradient(135deg, #92400E 0%, #451A03 100%);
+      --bg-main: #FAF6F0;
+      --surface: #FFFFFF;
+      --text-primary: #292524;
+      --text-secondary: #57534E;
+      --border-subtle: #E7E0D6;
+      --shadow-md: 0 8px 24px rgba(180, 83, 9, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* ============================================================
+       FIXED HEADER (Clean Layout: Never overlaps or clips!)
+       ============================================================ */
+    header {
+      background-color: var(--surface);
+      border-bottom: 4px solid var(--primary);
+      padding: 10px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 20px;
+      box-shadow: var(--shadow-sm);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .logo-wrapper {
+      height: 44px;
+      min-width: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      padding: 2px;
+    }
+
+    .logo-wrapper img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      display: none;
+      background: #EE1C25;
+      color: #fff;
+      font-weight: 900;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Compact Single-Line Timer Pill */
+    .header-timer-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      padding: 5px 10px;
+      border-radius: var(--radius-md);
+      flex-shrink: 0;
+    }
+
+    .timer-status-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .timer-display {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      min-width: 76px;
+      text-align: center;
+    }
+
+    .timer-select {
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .timer-btn {
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .timer-btn-play {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .timer-btn-play:hover {
+      background: var(--primary-dark);
+    }
+
+    .timer-btn-sec {
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .timer-btn-sec:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .clock-badge {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.84rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .theme-selector {
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-subtle);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text-primary);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 6px 9px;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(128, 128, 128, 0.12);
+      color: var(--text-primary);
+    }
+
+    .btn-save-json {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      border: 1.5px solid #15803D;
+    }
+
+    .btn-save-json:hover {
+      background-color: #15803D;
+      transform: translateY(-1px);
+    }
+
+    /* Main Container with dynamic top spacing */
+    main {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 88px 32px 48px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ============================================================
+       SESSION OBJECTIVE BANNER + RIGHT-TO-LEFT MARQUEE TITLE
+       ============================================================ */
+    .objective-banner {
+      background: var(--banner-grad);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 22px 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      overflow: hidden;
+    }
+
+    .objective-content {
+      flex: 1;
+      min-width: 280px;
+      overflow: hidden;
+    }
+
+    .session-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .marquee-track {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 6px;
+      mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%);
+    }
+
+    .marquee-title {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.25;
+      padding-left: 100%;
+      animation: scrollRightToLeft 16s linear infinite;
+    }
+
+    .marquee-track:hover .marquee-title {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollRightToLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .objective-content p {
+      font-size: 1.02rem;
+      opacity: 0.94;
+      line-height: 1.45;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+      flex-shrink: 0;
+    }
+
+    .edit-session-btn {
+      background: #FFFFFF;
+      color: var(--primary);
+      border: none;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .edit-session-btn:hover {
+      transform: scale(1.03);
+    }
+
+    .preview-break-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 13px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .preview-break-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* ============================================================
+       DEDICATED BACKGROUND LO-FI AUDIO DECK (Play, Pause, Stop, Local & URL)
+       ============================================================ */
+    .bgm-deck {
+      background: var(--surface);
+      border: 1.5px solid var(--border-subtle);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 12px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .bgm-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 240px;
+      flex: 1;
+    }
+
+    .bgm-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+      border: 1px solid var(--primary-border);
+    }
+
+    .bgm-icon-badge.playing {
+      background: var(--primary);
+      color: #FFFFFF;
+      animation: pulseMusic 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulseMusic {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .bgm-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bgm-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .bgm-track-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 340px;
+    }
+
+    .bgm-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bgm-btn {
+      border: 1.5px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: var(--text-primary);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .bgm-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .bgm-btn-play {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .bgm-btn-play:hover {
+      background: var(--primary-dark);
+      color: #FFFFFF;
+    }
+
+    .bgm-btn-stop {
+      color: #DC2626;
+    }
+
+    .bgm-btn-stop:hover {
+      border-color: #DC2626;
+      background: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .bgm-vol-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-main);
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .bgm-vol-slider {
+      width: 78px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .bgm-loop-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      user-select: none;
+    }
+
+    .bgm-loop-toggle.active {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* ============================================================
+       TOOLBAR & WINDOWS FILE EXPLORER VIEW SWITCHER
+       ============================================================ */
+    .grid-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .grid-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .grid-title-group h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .count-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .view-switcher-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .view-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .view-btn {
+      background: var(--bg-main);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .view-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* ============================================================
+       8 WINDOWS EXPLORER VIEW MODES FOR RESOURCE SLOTS
+       ============================================================ */
+    .resource-container {
+      width: 100%;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 2px solid var(--border-subtle);
+      transition: all 0.18s ease;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .resource-card.active-slot {
+      cursor: pointer;
+    }
+
+    .resource-card.active-slot:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .resource-card.empty-slot {
+      border: 2px dashed var(--border-subtle);
+      background: var(--surface);
+      opacity: 0.75;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .resource-card.empty-slot:hover {
+      opacity: 1;
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .type-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 5px;
+      white-space: nowrap;
+    }
+
+    .type-quiz { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+    .type-file { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; }
+    .type-folder { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+    .type-link { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+
+    .card-edit-btn {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .card-edit-btn:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* VIEW 1: Extra Large Icons */
+    .view-xl {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .view-xl .resource-card {
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .view-xl .card-icon { font-size: 3.4rem; margin-bottom: 12px; }
+    .view-xl .card-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+    .view-xl .card-subtitle { font-size: 1rem; color: var(--text-secondary); }
+
+    /* VIEW 2: Large Icons */
+    .view-lg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .view-lg .resource-card {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .view-lg .card-icon { font-size: 2.2rem; margin-bottom: 10px; }
+    .view-lg .card-title { font-size: 1.15rem; font-weight: 800; margin-bottom: 5px; }
+    .view-lg .card-subtitle { font-size: 0.86rem; color: var(--text-secondary); }
+
+    /* VIEW 3: Medium Icons */
+    .view-md {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .view-md .resource-card {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 155px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+    }
+    .view-md .card-top { width: 100%; }
+    .view-md .card-icon { font-size: 1.9rem; margin: 4px 0 6px; }
+    .view-md .card-title { font-size: 1rem; font-weight: 800; }
+    .view-md .card-subtitle { display: none; }
+    .view-md .card-footer { width: 100%; padding-top: 8px; }
+
+    /* VIEW 4: Small Icons */
+    .view-sm {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .view-sm .resource-card {
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      min-height: 58px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .view-sm .card-top, .view-sm .card-subtitle, .view-sm .launch-label { display: none; }
+    .view-sm .card-body { display: flex; flex-direction: row; align-items: center; gap: 10px; margin: 0; }
+    .view-sm .card-icon { font-size: 1.35rem; margin: 0; }
+    .view-sm .card-title { font-size: 0.92rem; font-weight: 800; margin: 0; }
+    .view-sm .card-footer { border: none; padding: 0; }
+
+    /* VIEW 5: List */
+    .view-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .view-list .resource-card {
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .view-list .card-top { margin: 0; }
+    .view-list .slot-number, .view-list .card-subtitle, .view-list .launch-label { display: none; }
+    .view-list .card-body { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 0; flex: 1; }
+    .view-list .card-icon { font-size: 1.5rem; margin: 0; }
+    .view-list .card-title { font-size: 0.98rem; font-weight: 800; margin: 0; }
+    .view-list .card-footer { border: none; padding: 0; gap: 8px; }
+
+    /* VIEW 6: Details */
+    .view-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .details-header-row {
+      display: grid;
+      grid-template-columns: 75px 46px 1.4fr 110px 1.5fr 110px;
+      align-items: center;
+      padding: 8px 18px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      border-bottom: 2px solid var(--border-subtle);
+    }
+    .view-details .resource-card {
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      display: grid;
+      grid-template-columns: 75px 46px 1.4fr 110px 1.5fr 110px;
+      align-items: center;
+      gap: 10px;
+    }
+    .view-details .empty-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+    }
+
+    /* VIEW 7: Tiles */
+    .view-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .view-tiles .resource-card {
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .view-tiles .tile-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+      min-width: 0;
+    }
+    .view-tiles .card-icon { font-size: 2.5rem; margin: 0; flex-shrink: 0; }
+    .view-tiles .card-title { font-size: 1.12rem; font-weight: 800; margin-bottom: 3px; }
+    .view-tiles .card-subtitle { font-size: 0.85rem; color: var(--text-secondary); }
+
+    /* VIEW 8: Content */
+    .view-content {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .view-content .resource-card {
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .view-content .content-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1.3;
+      min-width: 0;
+    }
+    .view-content .card-icon { font-size: 2.2rem; margin: 0; }
+    .view-content .content-meta {
+      flex: 1;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .slot-number {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: var(--bg-main);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      gap: 8px;
+    }
+    .launch-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    @media (max-width: 1024px) {
+      .view-lg, .view-md, .view-sm { grid-template-columns: repeat(2, 1fr); }
+      .view-xl, .view-tiles, .view-list { grid-template-columns: 1fr; }
+      .details-header-row { display: none; }
+      .view-details .resource-card { grid-template-columns: 40px 1fr auto; }
+    }
+
+    /* ============================================================
+       MOVIE END-CREDITS BREAK TIME OVERLAY
+       ============================================================ */
+    .break-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #18181B 0%, #050507 100%);
+      color: #FFFFFF;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .break-overlay.active {
+      display: flex;
+    }
+
+    .break-top-bar {
+      position: relative;
+      z-index: 10;
+      padding: 20px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.85), transparent);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .break-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: #FFFFFF;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 25px rgba(238, 28, 37, 0.6);
+    }
+
+    .break-countdown-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 10px 22px;
+      border-radius: 14px;
+      backdrop-filter: blur(8px);
+    }
+
+    .break-countdown-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #D4D4D8;
+      font-weight: 700;
+    }
+
+    .break-countdown-time {
+      font-size: 2.2rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    .credits-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+
+    .credits-roller {
+      position: absolute;
+      left: 0;
+      right: 0;
+      padding: 0 32px;
+      text-align: center;
+      animation: rollCredits 26s linear infinite;
+    }
+
+    .credits-roller:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes rollCredits {
+      0% { transform: translateY(75vh); }
+      100% { transform: translateY(-105%); }
+    }
+
+    .credits-kicker {
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .credits-headline {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      line-height: 1.15;
+    }
+
+    .credits-message-body {
+      font-size: 1.75rem;
+      line-height: 1.65;
+      color: #F4F4F5;
+      font-weight: 500;
+      white-space: pre-line;
+      margin-bottom: 40px;
+    }
+
+    .credits-footer-mark {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #A1A1AA;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: inline-block;
+    }
+
+    .break-bottom-controls {
+      position: relative;
+      z-index: 10;
+      padding: 20px 36px 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+    }
+
+    .break-ctrl-btn {
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .break-ctrl-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-add-time {
+      background: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-add-time:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-edit-break-msg {
+      background: #27272A;
+      color: #E4E4E7;
+      border: 1px solid #3F3F46;
+    }
+
+    .btn-resume-class {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(238, 28, 37, 0.45);
+    }
+
+    /* Modal Styles */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 3000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      color: var(--text-primary);
+      width: 100%;
+      max-width: 560px;
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      border-top: 5px solid var(--primary);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-secondary);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      background: var(--bg-main);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .file-picker-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: var(--bg-main);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-right {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #18181B;
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border-left: 4px solid var(--primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 4000;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Header -->
+  <header id="mainHeader">
+    <div class="brand-section">
+      <div class="logo-wrapper">
+        <img
+          id="bbcLogo"
+          src="https://drive.google.com/thumbnail?id=1xp4tsE6RhaxXFSC7XQN45_3TOdUsUe5j&sz=w400"
+          alt="BBC Logo"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-block';"
+        />
+        <span id="logoFallback" class="logo-fallback">BBC</span>
+      </div>
+      <div class="brand-title">
+        <h1>Classroom Teaching Hub</h1>
+        <p>Projector Resource &amp; Session Timer</p>
+      </div>
+    </div>
+
+    <!-- Compact Single-Line Timer Widget -->
+    <div class="header-timer-bar" title="Midpoint break triggers automatically at half of the selected duration">
+      <span class="timer-status-pill" id="timerStatusPill">READY</span>
+      <span class="timer-display" id="classTimerDisplay">01:00:00</span>
+      <select class="timer-select" id="durationSelect" onchange="changeSessionDuration()">
+        <option value="60">1 Hr (Break @ 30m)</option>
+        <option value="90">1.5 Hr (Break @ 45m)</option>
+        <option value="120">2 Hr (Break @ 1h)</option>
+        <option value="2">Demo: 2m (Break @ 1m)</option>
+      </select>
+      <button class="timer-btn timer-btn-play" id="timerPlayPauseBtn" onclick="toggleClassTimer()">&#9654; Play</button>
+      <button class="timer-btn timer-btn-sec" onclick="resetClassTimer()">Reset</button>
+    </div>
+
+    <!-- Theme & Manual Save/Load JSON Actions -->
+    <div class="header-actions">
+      <select class="theme-selector" id="themeSelect" onchange="changeTheme(this.value)" title="Switch visual theme">
+        <option value="bbc">Theme: BBC Red</option>
+        <option value="midnight">Theme: Midnight Dark</option>
+        <option value="ocean">Theme: Ocean Blue</option>
+        <option value="emerald">Theme: Emerald Forest</option>
+        <option value="royal">Theme: Royal Indigo</option>
+        <option value="sunset">Theme: Sunset Amber</option>
+        <option value="cyberpunk">Theme: Cyberpunk Neon</option>
+        <option value="espresso">Theme: Warm Espresso</option>
+      </select>
+      <div class="clock-badge" id="liveClock">--:--</div>
+      <button class="btn btn-save-json" onclick="exportConfig()" title="Simpan pengaturan terakhir secara manual ke file .json (Ctrl+S)">&#128190; Save</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importFile').click()" title="Buka kembali file .json yang pernah disimpan">&#128194; Load</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importConfig(event)" />
+      <button class="btn btn-ghost" onclick="resetAllSlots()" title="Clear all 8 slots">Clear</button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main id="mainContent">
+    <!-- Session Objective Banner with Right-to-Left Moving Title -->
+    <section class="objective-banner">
+      <div class="objective-content">
+        <span class="session-pill" id="displaySessionTag">MEETING 01 • ENGLISH COURSE</span>
+        <div class="marquee-track">
+          <h2 class="marquee-title" id="displayObjectiveTitle">Confident Self-Introduction &amp; Ice Breaking</h2>
+        </div>
+        <p id="displayObjectiveDesc">Click any resource card below to launch slides, folders, or interactive quizzes directly on the projector.</p>
+      </div>
+      <div class="banner-actions">
+        <button class="edit-session-btn" onclick="openObjectiveModal()">
+          <span>&#9998;</span> Edit Session &amp; Break Message
+        </button>
+        <button class="preview-break-btn" onclick="triggerBreakTime(true)">
+          &#127916; Preview Break Credits
+        </button>
+      </div>
+    </section>
+
+    <!-- Dedicated Lo-Fi Background Music Control Bar -->
+    <section class="bgm-deck" aria-label="Background Lo-Fi Audio Controls">
+      <div class="bgm-left">
+        <div class="bgm-icon-badge" id="bgmIconBadge">&#127911;</div>
+        <div class="bgm-meta">
+          <span class="bgm-label" id="bgmStatusLabel">Background Lo-Fi Audio &bull; Stopped</span>
+          <span class="bgm-track-name" id="bgmTrackName">Chill Classroom Lo-Fi Beat (Default)</span>
+        </div>
+      </div>
+
+      <div class="bgm-controls">
+        <button class="bgm-btn bgm-btn-play" id="bgmPlayBtn" onclick="playBgm()">&#9654; Play</button>
+        <button class="bgm-btn" id="bgmPauseBtn" onclick="pauseBgm()">&#10074;&#10074; Pause</button>
+        <button class="bgm-btn bgm-btn-stop" id="bgmStopBtn" onclick="stopBgm()">&#9632; Stop</button>
+
+        <div class="bgm-vol-wrap" title="Background Music Volume">
+          <span>&#128266;</span>
+          <input type="range" class="bgm-vol-slider" id="bgmVolume" min="0" max="1" step="0.05" value="0.35" oninput="setBgmVolume(this.value)" />
+        </div>
+
+        <button class="bgm-loop-toggle active" id="bgmLoopBtn" onclick="toggleBgmLoop()" title="Toggle continuous repeat">
+          &#128257; Loop: ON
+        </button>
+
+        <button class="bgm-btn" onclick="openBgmModal()" title="Upload local MP3 or paste Google Drive / internet MP3 URL">
+          &#9881; Change MP3
+        </button>
+      </div>
+      <audio id="bgmAudioPlayer" loop preload="none"></audio>
+    </section>
+
+    <!-- Windows Explorer Style View Switcher Toolbar -->
+    <div class="grid-header">
+      <div class="grid-title-group">
+        <h3>Session Resources</h3>
+        <span class="count-badge" id="activeCountBadge">0 / 8 Active</span>
+      </div>
+
+      <div class="view-switcher-wrap">
+        <span class="view-label">View:</span>
+        <button class="view-btn" data-view="xl" onclick="setViewMode('xl')">Extra large icons</button>
+        <button class="view-btn active" data-view="lg" onclick="setViewMode('lg')">Large icons</button>
+        <button class="view-btn" data-view="md" onclick="setViewMode('md')">Medium icons</button>
+        <button class="view-btn" data-view="sm" onclick="setViewMode('sm')">Small icons</button>
+        <button class="view-btn" data-view="list" onclick="setViewMode('list')">List</button>
+        <button class="view-btn" data-view="details" onclick="setViewMode('details')">Details</button>
+        <button class="view-btn" data-view="tiles" onclick="setViewMode('tiles')">Tiles</button>
+        <button class="view-btn" data-view="content" onclick="setViewMode('content')">Content</button>
+      </div>
+    </div>
+
+    <!-- Dynamic 8-Slot Container (Clean Resource Cards Only) -->
+    <section class="resource-container view-lg" id="resourceGrid"></section>
+  </main>
+
+  <!-- Movie-Credits Break Time Overlay -->
+  <div class="break-overlay" id="breakOverlay">
+    <div class="break-top-bar">
+      <div class="break-badge">&#9749; Half-Time Break &bull; Stretch &amp; Refresh</div>
+      <div class="break-countdown-box">
+        <div>
+          <div class="break-countdown-label">Break Remaining</div>
+          <div style="font-size: 0.75rem; color: #A1A1AA;">Auto-chimes when finished</div>
+        </div>
+        <div class="break-countdown-time" id="breakCountdownDisplay">05:00</div>
+      </div>
+    </div>
+
+    <div class="credits-stage">
+      <div class="credits-roller" id="creditsRoller">
+        <div class="credits-kicker" id="creditKicker">INTERMISSION &bull; TAKE 5 MINUTES</div>
+        <h2 class="credits-headline" id="creditHeadline">Great Job on the First Half!</h2>
+        <div class="credits-message-body" id="creditMessageBody">Stand up, stretch your shoulders, drink some water, and rest your eyes from the screen.
+
+We will resume our session in 5 minutes. Be ready for the next speaking challenge!</div>
+        <div class="credits-footer-mark" id="creditFooterMark">BUILD BETTER COMMUNICATION &bull; CLASSROOM HUB</div>
+      </div>
+    </div>
+
+    <div class="break-bottom-controls">
+      <button class="break-ctrl-btn btn-add-time" onclick="extendBreakMinutes(1)">+1 Min</button>
+      <button class="break-ctrl-btn btn-add-time" onclick="extendBreakMinutes(2)">+2 Min</button>
+      <button class="break-ctrl-btn btn-add-time" onclick="extendBreakMinutes(5)">+5 Min</button>
+      <button class="break-ctrl-btn btn-edit-break-msg" onclick="openObjectiveModal()">&#9998; Edit Message</button>
+      <button class="break-ctrl-btn btn-resume-class" onclick="endBreakTime(false)">&#9654; Resume Class Now</button>
+    </div>
+  </div>
+
+  <!-- Modal: Background Lo-Fi Audio Source Settings -->
+  <div class="modal-backdrop" id="bgmModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>&#127911; Background Lo-Fi Audio Source</h3>
+        <button class="close-modal" onclick="closeModal('bgmModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="inputBgmTitle">Track Display Name</label>
+          <input type="text" id="inputBgmTitle" placeholder="e.g., Lo-Fi Study Beats" />
+        </div>
+
+        <div class="form-group">
+          <label>Option 1: Upload MP3 from Local Computer</label>
+          <div class="file-picker-row">
+            <button type="button" class="btn btn-primary" onclick="document.getElementById('bgmLocalFileInput').click()">
+              &#128194; Choose Local MP3 File...
+            </button>
+            <input type="file" id="bgmLocalFileInput" accept="audio/mp3,audio/mpeg,audio/*" style="display:none" onchange="handleBgmLocalUpload(event)" />
+            <span class="helper-note" id="bgmLocalStatus">Plays directly in browser without internet.</span>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border-subtle);" />
+
+        <div class="form-group">
+          <label for="inputBgmUrl">Option 2: Direct MP3 URL or Google Drive Share Link</label>
+          <input type="text" id="inputBgmUrl" placeholder="https://drive.google.com/file/d/.../view or https://.../lofi.mp3" />
+          <span class="helper-note">
+            Paste a Google Drive share link (<code>drive.google.com/file/d/ID/view</code>) or any direct <code>.mp3</code> URL from the internet. Google Drive links are automatically converted to direct audio streams.
+          </span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="resetDefaultBgm()">Reset Default Lo-Fi</button>
+        <div class="footer-right">
+          <button class="btn btn-outline" onclick="closeModal('bgmModal')">Cancel</button>
+          <button class="btn btn-primary" onclick="saveBgmUrl()">Save &amp; Apply</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Session Objective & Break Credits Message -->
+  <div class="modal-backdrop" id="objectiveModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Edit Session Objective &amp; Break Message</h3>
+        <button class="close-modal" onclick="closeModal('objectiveModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="inputSessionTag">Session Label / Class Name</label>
+          <input type="text" id="inputSessionTag" placeholder="e.g., MEETING 14 • ENGLISH COURSE" />
+        </div>
+        <div class="form-group">
+          <label for="inputObjectiveTitle">Learning Objective Title (Scrolls Right-to-Left)</label>
+          <input type="text" id="inputObjectiveTitle" placeholder="e.g., How have you changed?" />
+        </div>
+        <div class="form-group">
+          <label for="inputObjectiveDesc">Brief Description / Notes for Students</label>
+          <textarea id="inputObjectiveDesc" rows="2" placeholder="e.g., Focus on present perfect tense and personal milestones."></textarea>
+        </div>
+        <hr style="border: none; border-top: 1px solid var(--border-subtle);" />
+        <div class="form-group">
+          <label for="inputBreakHeadline">Break Credits Headline (Shown During Break)</label>
+          <input type="text" id="inputBreakHeadline" placeholder="e.g., Great Job on the First Half!" />
+        </div>
+        <div class="form-group">
+          <label for="inputBreakMessage">Scrolling Student Message (Movie End-Credits Style)</label>
+          <textarea id="inputBreakMessage" rows="4" placeholder="Write your message to students during the 5-minute break..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div></div>
+        <div class="footer-right">
+          <button class="btn btn-outline" onclick="closeModal('objectiveModal')">Cancel</button>
+          <button class="btn btn-primary" onclick="saveObjective()">Save Changes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Resource Slot -->
+  <div class="modal-backdrop" id="slotModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="slotModalTitle">Configure Resource Slot #1</h3>
+        <button class="close-modal" onclick="closeModal('slotModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="slotType">Resource Category</label>
+          <select id="slotType">
+            <option value="quiz">Interactive Quiz (Kahoot, Quizizz, Wordwall, etc.)</option>
+            <option value="file">Presentation / PDF / Audio / Video File</option>
+            <option value="folder">Folder / Google Drive Directory</option>
+            <option value="link">Web Activity / Reference Link</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="slotTitle">Button Title (Displayed on Projector)</label>
+          <input type="text" id="slotTitle" placeholder="e.g., Warm-Up Quiz: Vocabulary" />
+        </div>
+        <div class="form-group">
+          <label for="slotSubtitle">Short Note / Instruction (Optional)</label>
+          <input type="text" id="slotSubtitle" placeholder="e.g., 10-minute team challenge" />
+        </div>
+        <div class="form-group">
+          <label for="slotUrl">Target URL or Local File Path</label>
+          <input type="text" id="slotUrl" placeholder="https://... or materials/slides.pdf" />
+          <div class="file-picker-row" style="margin-top: 6px;">
+            <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 0.82rem;" onclick="document.getElementById('localFileHelper').click()">
+              Pick Local File Name...
+            </button>
+            <input type="file" id="localFileHelper" style="display:none" onchange="handleLocalFilePick(event)" />
+            <span class="helper-note">Keep local files in the same folder as this HTML file, or paste Google Drive / Quiz links.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" style="color: #DC2626;" onclick="clearSingleSlot()">Clear Slot</button>
+        <div class="footer-right">
+          <button class="btn btn-outline" onclick="closeModal('slotModal')">Cancel</button>
+          <button class="btn btn-primary" onclick="saveSlot()">Save Resource</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const TOTAL_SLOTS = 8;
+
+    const TYPE_META = {
+      quiz:   { label: 'Quiz',   icon: '🎯', badgeClass: 'type-quiz' },
+      file:   { label: 'File',   icon: '📄', badgeClass: 'type-file' },
+      folder: { label: 'Folder', icon: '📁', badgeClass: 'type-folder' },
+      link:   { label: 'Link',   icon: '🌐', badgeClass: 'type-link' }
+    };
+
+    const DEFAULT_BGM_URL = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+    const DEFAULT_BGM_TITLE = 'Chill Classroom Lo-Fi Beat (Default)';
+
+    const defaultState = {
+      theme: 'bbc',
+      viewMode: 'lg',
+      durationMinutes: 60,
+      bgmTitle: DEFAULT_BGM_TITLE,
+      bgmUrl: DEFAULT_BGM_URL,
+      bgmVolume: 0.35,
+      bgmLoop: true,
+      sessionTag: "MEETING 01 • ENGLISH COURSE",
+      objectiveTitle: "Confident Self-Introduction & Ice Breaking",
+      objectiveDesc: "Click any resource card below to launch slides, folders, or interactive quizzes directly on the projector.",
+      breakHeadline: "Great Job on the First Half!",
+      breakMessage: "Stand up, stretch your shoulders, drink some water, and rest your eyes from the screen.\n\nWe will resume our session in 5 minutes.\nGet ready for the next speaking activity!",
+      slots: [
+        {
+          type: 'file',
+          title: '01. Presentation Slides',
+          subtitle: 'Opening deck & key expressions',
+          url: 'https://drive.google.com'
+        },
+        {
+          type: 'quiz',
+          title: '02. Warm-Up Quiz',
+          subtitle: 'Interactive vocabulary check',
+          url: 'https://quizizz.com'
+        },
+        {
+          type: 'folder',
+          title: '03. Session Handouts Folder',
+          subtitle: 'Worksheets & reading materials',
+          url: 'https://drive.google.com'
+        },
+        {
+          type: 'link',
+          title: '04. Speaking Prompt Timer',
+          subtitle: '2-minute impromptu practice',
+          url: 'https://www.online-stopwatch.com'
+        },
+        null,
+        null,
+        null,
+        null
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+    let editingSlotIndex = null;
+    let activeBgmBlobUrl = null;
+
+    /* ============================================================
+       DYNAMIC HEADER HEIGHT ADJUSTER
+       ============================================================ */
+    function adjustMainPadding() {
+      const header = document.getElementById('mainHeader');
+      const main = document.getElementById('mainContent');
+      if (header && main) {
+        main.style.paddingTop = (header.offsetHeight + 22) + 'px';
+      }
+    }
+    window.addEventListener('resize', adjustMainPadding);
+
+    /* ============================================================
+       DEDICATED BACKGROUND LO-FI AUDIO DECK LOGIC (Play / Pause / Stop)
+       ============================================================ */
+    const bgmPlayer = document.getElementById('bgmAudioPlayer');
+
+    function convertGoogleDriveDirectUrl(url) {
+      const trimmed = (url || '').trim();
+      const fileIdMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes('drive.google.com') && fileIdMatch && fileIdMatch[1]) {
+        return `https://drive.google.com/uc?export=download&id=${fileIdMatch[1]}`;
+      }
+      return trimmed;
+    }
+
+    function updateBgmUI(statusText, isPlaying) {
+      document.getElementById('bgmStatusLabel').textContent = `Background Lo-Fi Audio • ${statusText}`;
+      document.getElementById('bgmTrackName').textContent = state.bgmTitle || DEFAULT_BGM_TITLE;
+      const badge = document.getElementById('bgmIconBadge');
+      if (isPlaying) {
+        badge.classList.add('playing');
+      } else {
+        badge.classList.remove('playing');
+      }
+    }
+
+    function initBgmPlayer() {
+      bgmPlayer.volume = typeof state.bgmVolume === 'number' ? state.bgmVolume : 0.35;
+      document.getElementById('bgmVolume').value = bgmPlayer.volume;
+
+      bgmPlayer.loop = state.bgmLoop !== false;
+      const loopBtn = document.getElementById('bgmLoopBtn');
+      loopBtn.classList.toggle('active', bgmPlayer.loop);
+      loopBtn.innerHTML = bgmPlayer.loop ? '&#128257; Loop: ON' : '&#128257; Loop: OFF';
+
+      if (!activeBgmBlobUrl) {
+        bgmPlayer.src = convertGoogleDriveDirectUrl(state.bgmUrl || DEFAULT_BGM_URL);
+      }
+      updateBgmUI('Ready', false);
+    }
+
+    function playBgm() {
+      if (!bgmPlayer.src) {
+        bgmPlayer.src = activeBgmBlobUrl || convertGoogleDriveDirectUrl(state.bgmUrl || DEFAULT_BGM_URL);
+      }
+      bgmPlayer.play().then(() => {
+        updateBgmUI('Playing', true);
+      }).catch((err) => {
+        console.warn('BGM playback issue:', err);
+        showToast('Could not stream audio. Check URL or upload a local MP3 file.');
+      });
+    }
+
+    function pauseBgm() {
+      bgmPlayer.pause();
+      updateBgmUI('Paused', false);
+    }
+
+    function stopBgm() {
+      bgmPlayer.pause();
+      bgmPlayer.currentTime = 0;
+      updateBgmUI('Stopped', false);
+    }
+
+    function setBgmVolume(val) {
+      const vol = parseFloat(val);
+      bgmPlayer.volume = vol;
+      state.bgmVolume = vol;
+    }
+
+    function toggleBgmLoop() {
+      bgmPlayer.loop = !bgmPlayer.loop;
+      state.bgmLoop = bgmPlayer.loop;
+      const loopBtn = document.getElementById('bgmLoopBtn');
+      loopBtn.classList.toggle('active', bgmPlayer.loop);
+      loopBtn.innerHTML = bgmPlayer.loop ? '&#128257; Loop: ON' : '&#128257; Loop: OFF';
+    }
+
+    bgmPlayer.addEventListener('ended', () => {
+      if (!bgmPlayer.loop) {
+        updateBgmUI('Finished', false);
+      }
+    });
+
+    function openBgmModal() {
+      document.getElementById('inputBgmTitle').value = state.bgmTitle || '';
+      document.getElementById('inputBgmUrl').value = activeBgmBlobUrl ? '' : (state.bgmUrl || '');
+      document.getElementById('bgmModal').classList.add('open');
+    }
+
+    function handleBgmLocalUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      if (activeBgmBlobUrl) {
+        URL.revokeObjectURL(activeBgmBlobUrl);
+      }
+      activeBgmBlobUrl = URL.createObjectURL(file);
+      const cleanName = file.name.replace(/\.[^/.]+$/, '');
+
+      state.bgmTitle = cleanName;
+      document.getElementById('inputBgmTitle').value = cleanName;
+      document.getElementById('inputBgmUrl').value = '';
+      document.getElementById('bgmLocalStatus').textContent = `Selected: ${file.name}`;
+
+      bgmPlayer.src = activeBgmBlobUrl;
+      closeModal('bgmModal');
+      playBgm();
+      showToast(`Playing local background MP3: "${cleanName}"`);
+      event.target.value = '';
+    }
+
+    function saveBgmUrl() {
+      const titleInput = document.getElementById('inputBgmTitle').value.trim();
+      const urlInput = document.getElementById('inputBgmUrl').value.trim();
+
+      if (urlInput) {
+        if (activeBgmBlobUrl) {
+          URL.revokeObjectURL(activeBgmBlobUrl);
+          activeBgmBlobUrl = null;
+        }
+        const directUrl = convertGoogleDriveDirectUrl(urlInput);
+        state.bgmUrl = directUrl;
+        state.bgmTitle = titleInput || 'Custom Lo-Fi Stream';
+        bgmPlayer.src = directUrl;
+        closeModal('bgmModal');
+        playBgm();
+        showToast('Background MP3 URL updated & playing!');
+      } else if (activeBgmBlobUrl) {
+        state.bgmTitle = titleInput || state.bgmTitle;
+        updateBgmUI(bgmPlayer.paused ? 'Ready' : 'Playing', !bgmPlayer.paused);
+        closeModal('bgmModal');
+        showToast('Track title updated!');
+      } else {
+        alert('Please upload a local MP3 file or enter a valid MP3 / Google Drive URL.');
+      }
+    }
+
+    function resetDefaultBgm() {
+      if (activeBgmBlobUrl) {
+        URL.revokeObjectURL(activeBgmBlobUrl);
+        activeBgmBlobUrl = null;
+      }
+      state.bgmUrl = DEFAULT_BGM_URL;
+      state.bgmTitle = DEFAULT_BGM_TITLE;
+      bgmPlayer.src = DEFAULT_BGM_URL;
+      updateBgmUI('Ready', false);
+      closeModal('bgmModal');
+      showToast('Reset to default Lo-Fi track.');
+    }
+
+    /* ============================================================
+       WEB AUDIO CHIME GENERATOR
+       ============================================================ */
+    function playChime(type = 'break') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+
+        const notes = type === 'break'
+          ? [523.25, 659.25, 783.99, 1046.50]
+          : [783.99, 659.25, 783.99, 1046.50];
+
+        notes.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.22);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + i * 0.22 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.22 + 0.75);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.22);
+          osc.stop(ctx.currentTime + i * 0.22 + 0.8);
+        });
+      } catch (e) {
+        console.warn('Audio chime blocked or unsupported:', e);
+      }
+    }
+
+    /* ============================================================
+       CLASS TIMER & AUTOMATIC MIDPOINT BREAK LOGIC
+       ============================================================ */
+    let totalClassSeconds = (state.durationMinutes || 60) * 60;
+    let remainingClassSeconds = totalClassSeconds;
+    let midpointSeconds = Math.floor(totalClassSeconds / 2);
+    let classTimerInterval = null;
+    let isClassRunning = false;
+    let breakTriggeredThisRun = false;
+
+    let breakRemainingSeconds = 5 * 60;
+    let breakTimerInterval = null;
+    let isPreviewBreak = false;
+
+    function formatHMS(sec) {
+      const s = Math.max(0, sec);
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function formatMS(sec) {
+      const s = Math.max(0, sec);
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById('classTimerDisplay').textContent = formatHMS(remainingClassSeconds);
+      const playBtn = document.getElementById('timerPlayPauseBtn');
+      const pill = document.getElementById('timerStatusPill');
+
+      if (isClassRunning) {
+        playBtn.innerHTML = '&#10074;&#10074; Pause';
+        pill.textContent = breakTriggeredThisRun ? '2ND HALF' : '1ST HALF';
+      } else {
+        playBtn.innerHTML = '&#9654; Play';
+        pill.textContent = remainingClassSeconds === totalClassSeconds ? 'READY' : 'PAUSED';
+      }
+    }
+
+    function changeSessionDuration() {
+      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 60;
+      state.durationMinutes = mins;
+      resetClassTimer();
+      showToast(`Session timer set to ${mins} minutes (Break at ${mins / 2} min).`);
+    }
+
+    function toggleClassTimer() {
+      if (isClassRunning) {
+        pauseClassTimer();
+      } else {
+        startClassTimer();
+      }
+    }
+
+    function startClassTimer() {
+      if (remainingClassSeconds <= 0) {
+        resetClassTimer();
+      }
+      isClassRunning = true;
+      updateTimerUI();
+
+      clearInterval(classTimerInterval);
+      classTimerInterval = setInterval(() => {
+        if (remainingClassSeconds > 0) {
+          remainingClassSeconds--;
+          updateTimerUI();
+
+          if (!breakTriggeredThisRun && remainingClassSeconds === midpointSeconds) {
+            breakTriggeredThisRun = true;
+            pauseClassTimer();
+            triggerBreakTime(false);
+          }
+        } else {
+          pauseClassTimer();
+          playChime('resume');
+          document.getElementById('timerStatusPill').textContent = 'FINISHED';
+          showToast('Class session time completed!');
+        }
+      }, 1000);
+    }
+
+    function pauseClassTimer() {
+      isClassRunning = false;
+      clearInterval(classTimerInterval);
+      updateTimerUI();
+    }
+
+    function resetClassTimer() {
+      pauseClassTimer();
+      const mins = parseInt(document.getElementById('durationSelect').value, 10) || 60;
+      totalClassSeconds = mins * 60;
+      remainingClassSeconds = totalClassSeconds;
+      midpointSeconds = Math.floor(totalClassSeconds / 2);
+      breakTriggeredThisRun = false;
+      updateTimerUI();
+    }
+
+    function triggerBreakTime(previewMode = false) {
+      isPreviewBreak = previewMode;
+      breakRemainingSeconds = 5 * 60;
+      playChime('break');
+
+      document.getElementById('creditKicker').textContent = `${state.sessionTag || 'SESSION'} • 5-MINUTE INTERMISSION`;
+      document.getElementById('creditHeadline').textContent = state.breakHeadline || 'Great Job on the First Half!';
+      document.getElementById('creditMessageBody').textContent = state.breakMessage || 'Take 5 minutes to stretch and refresh!';
+
+      const roller = document.getElementById('creditsRoller');
+      roller.style.animation = 'none';
+      roller.offsetHeight;
+      roller.style.animation = null;
+
+      document.getElementById('breakCountdownDisplay').textContent = formatMS(breakRemainingSeconds);
+      document.getElementById('breakOverlay').classList.add('active');
+
+      clearInterval(breakTimerInterval);
+      breakTimerInterval = setInterval(() => {
+        if (breakRemainingSeconds > 0) {
+          breakRemainingSeconds--;
+          document.getElementById('breakCountdownDisplay').textContent = formatMS(breakRemainingSeconds);
+        } else {
+          endBreakTime(true);
+        }
+      }, 1000);
+    }
+
+    function extendBreakMinutes(extraMins) {
+      breakRemainingSeconds += extraMins * 60;
+      document.getElementById('breakCountdownDisplay').textContent = formatMS(breakRemainingSeconds);
+      showToast(`Added +${extraMins} min to break time.`);
+    }
+
+    function endBreakTime(autoCompleted = false) {
+      clearInterval(breakTimerInterval);
+      document.getElementById('breakOverlay').classList.remove('active');
+      playChime('resume');
+
+      if (!isPreviewBreak && remainingClassSeconds > 0) {
+        startClassTimer();
+        showToast(autoCompleted ? 'Break ended! Resuming 2nd half.' : 'Class resumed!');
+      }
+    }
+
+    /* ============================================================
+       THEME & WINDOWS EXPLORER VIEW MODE SWITCHERS
+       ============================================================ */
+    function changeTheme(themeName) {
+      state.theme = themeName;
+      if (themeName === 'bbc') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeName);
+      }
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === mode);
+      });
+      render();
+    }
+
+    /* ============================================================
+       RESOURCE CARDS RENDERING (CLEAN RESOURCE SLOTS)
+       ============================================================ */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function render() {
+      document.getElementById('displaySessionTag').textContent = state.sessionTag || 'SESSION OBJECTIVE';
+      document.getElementById('displayObjectiveTitle').textContent = state.objectiveTitle || 'Set Your Session Objective';
+      document.getElementById('displayObjectiveDesc').textContent = state.objectiveDesc || '';
+
+      const grid = document.getElementById('resourceGrid');
+      const mode = state.viewMode || 'lg';
+      grid.className = `resource-container view-${mode}`;
+      grid.innerHTML = '';
+
+      let activeCount = 0;
+
+      if (mode === 'details') {
+        const headerRow = document.createElement('div');
+        headerRow.className = 'details-header-row';
+        headerRow.innerHTML = `
+          <span>Slot</span>
+          <span>Icon</span>
+          <span>Name</span>
+          <span>Type</span>
+          <span>Notes / Target</span>
+          <span style="text-align:right;">Action</span>
+        `;
+        grid.appendChild(headerRow);
+      }
+
+      state.slots.forEach((slot, index) => {
+        const card = document.createElement('div');
+        const isFilled = slot && slot.title && slot.url;
+
+        if (isFilled) {
+          activeCount++;
+          const meta = TYPE_META[slot.type] || TYPE_META.link;
+          card.className = 'resource-card active-slot';
+          card.onclick = (e) => {
+            if (e.target.closest('.card-edit-btn')) return;
+            launchResource(slot.url);
+          };
+
+          if (mode === 'details') {
+            card.innerHTML = `
+              <span class="slot-number">SLOT 0${index + 1}</span>
+              <span style="font-size:1.35rem;">${meta.icon}</span>
+              <strong style="font-size:0.96rem;">${escapeHtml(slot.title)}</strong>
+              <span><span class="type-tag ${meta.badgeClass}">${meta.label}</span></span>
+              <span style="font-size:0.84rem; color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(slot.subtitle || slot.url)}</span>
+              <div style="display:flex; justify-content:flex-end; gap:8px; align-items:center;">
+                <button type="button" class="card-edit-btn" onclick="openSlotModal(${index})">Edit</button>
+              </div>
+            `;
+          } else if (mode === 'tiles') {
+            card.innerHTML = `
+              <div class="tile-left">
+                <div class="card-icon">${meta.icon}</div>
+                <div style="min-width:0;">
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                    <span class="slot-number">0${index + 1}</span>
+                    <span class="type-tag ${meta.badgeClass}">${meta.label}</span>
+                  </div>
+                  <div class="card-title">${escapeHtml(slot.title)}</div>
+                  <div class="card-subtitle">${escapeHtml(slot.subtitle || slot.url)}</div>
+                </div>
+              </div>
+              <button type="button" class="card-edit-btn" onclick="openSlotModal(${index})">Edit</button>
+            `;
+          } else if (mode === 'content') {
+            card.innerHTML = `
+              <div class="content-left">
+                <span class="slot-number">0${index + 1}</span>
+                <div class="card-icon">${meta.icon}</div>
+                <div>
+                  <div class="card-title">${escapeHtml(slot.title)}</div>
+                  <div class="card-subtitle">${escapeHtml(slot.subtitle || '')}</div>
+                </div>
+              </div>
+              <div class="content-meta">
+                <span class="type-tag ${meta.badgeClass}" style="margin-right:8px;">${meta.label}</span>
+                <span>${escapeHtml(slot.url)}</span>
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="launch-label">Open Resource &rarr;</span>
+                <button type="button" class="card-edit-btn" onclick="openSlotModal(${index})">Edit</button>
+              </div>
+            `;
+          } else {
+            card.innerHTML = `
+              <div>
+                <div class="card-top">
+                  <span class="slot-number">SLOT 0${index + 1}</span>
+                  <span class="type-tag ${meta.badgeClass}">${meta.label}</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-icon">${meta.icon}</div>
+                  <div class="card-title">${escapeHtml(slot.title)}</div>
+                  <div class="card-subtitle">${escapeHtml(slot.subtitle || slot.url)}</div>
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="launch-label">Open Resource &rarr;</span>
+                <button type="button" class="card-edit-btn" onclick="openSlotModal(${index})">Edit</button>
+              </div>
+            `;
+          }
+        } else {
+          card.className = 'resource-card empty-slot';
+          card.onclick = () => openSlotModal(index);
+
+          if (mode === 'sm' || mode === 'list' || mode === 'details' || mode === 'content') {
+            card.innerHTML = `
+              <span style="font-weight:700; font-size:0.9rem;">+ Add Resource #${index + 1}</span>
+              <span style="font-size:0.78rem;">Click to configure</span>
+            `;
+          } else {
+            card.innerHTML = `
+              <div style="font-size:1.6rem; font-weight:700; margin-bottom:6px;">+</div>
+              <div style="font-weight: 700; font-size: 0.96rem;">Add Resource #${index + 1}</div>
+              <div style="font-size: 0.8rem; margin-top: 3px;">File, Folder, or Quiz Link</div>
+            `;
+          }
+        }
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById('activeCountBadge').textContent = `${activeCount} / ${TOTAL_SLOTS} Active`;
+      adjustMainPadding();
+    }
+
+    function launchResource(rawUrl) {
+      let target = (rawUrl || '').trim();
+      if (!target) return;
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(target) && !target.startsWith('.') && !target.startsWith('/') && !target.includes('\\')) {
+        if (target.includes('.') && !target.includes(' ')) {
+          const localExts = /\.(pdf|pptx?|docx?|xlsx?|mp4|mp3|wav|png|jpe?g|html?)$/i;
+          if (!localExts.test(target)) {
+            target = 'https://' + target;
+          }
+        }
+      }
+      window.open(target, '_blank', 'noopener,noreferrer');
+    }
+
+    /* Objective & Break Message Modal */
+    function openObjectiveModal() {
+      document.getElementById('inputSessionTag').value = state.sessionTag || '';
+      document.getElementById('inputObjectiveTitle').value = state.objectiveTitle || '';
+      document.getElementById('inputObjectiveDesc').value = state.objectiveDesc || '';
+      document.getElementById('inputBreakHeadline').value = state.breakHeadline || '';
+      document.getElementById('inputBreakMessage').value = state.breakMessage || '';
+      document.getElementById('objectiveModal').classList.add('open');
+    }
+
+    function saveObjective() {
+      state.sessionTag = document.getElementById('inputSessionTag').value.trim() || 'SESSION OBJECTIVE';
+      state.objectiveTitle = document.getElementById('inputObjectiveTitle').value.trim() || 'Untitled Session';
+      state.objectiveDesc = document.getElementById('inputObjectiveDesc').value.trim();
+      state.breakHeadline = document.getElementById('inputBreakHeadline').value.trim() || 'Great Job on the First Half!';
+      state.breakMessage = document.getElementById('inputBreakMessage').value.trim() || 'Take 5 minutes to stretch and refresh!';
+
+      document.getElementById('creditKicker').textContent = `${state.sessionTag} • 5-MINUTE INTERMISSION`;
+      document.getElementById('creditHeadline').textContent = state.breakHeadline;
+      document.getElementById('creditMessageBody').textContent = state.breakMessage;
+
+      render();
+      closeModal('objectiveModal');
+      showToast('Session & break message updated! Click "Save JSON" to save file.');
+    }
+
+    /* Slot Modal */
+    function openSlotModal(index) {
+      editingSlotIndex = index;
+      const existing = state.slots[index];
+      document.getElementById('slotModalTitle').textContent = `Configure Resource Slot #${index + 1}`;
+      document.getElementById('slotType').value = existing ? existing.type : 'quiz';
+      document.getElementById('slotTitle').value = existing ? existing.title : '';
+      document.getElementById('slotSubtitle').value = existing ? existing.subtitle : '';
+      document.getElementById('slotUrl').value = existing ? existing.url : '';
+      document.getElementById('slotModal').classList.add('open');
+    }
+
+    function saveSlot() {
+      if (editingSlotIndex === null) return;
+      const type = document.getElementById('slotType').value;
+      const title = document.getElementById('slotTitle').value.trim();
+      const subtitle = document.getElementById('slotSubtitle').value.trim();
+      const url = document.getElementById('slotUrl').value.trim();
+
+      if (!title || !url) {
+        alert('Please enter both a Button Title and a Target URL / File Path.');
+        return;
+      }
+
+      state.slots[editingSlotIndex] = { type, title, subtitle, url };
+      render();
+      closeModal('slotModal');
+      showToast(`Slot #${editingSlotIndex + 1} updated! Click "Save JSON" to save file.`);
+    }
+
+    function clearSingleSlot() {
+      if (editingSlotIndex === null) return;
+      state.slots[editingSlotIndex] = null;
+      render();
+      closeModal('slotModal');
+      showToast(`Slot #${editingSlotIndex + 1} cleared.`);
+    }
+
+    function resetAllSlots() {
+      if (!confirm('Clear all 8 resource slots to prepare a fresh meeting?')) return;
+      state.slots = Array(TOTAL_SLOTS).fill(null);
+      render();
+      showToast('All 8 slots cleared for new session.');
+    }
+
+    function handleLocalFilePick(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const urlInput = document.getElementById('slotUrl');
+      const titleInput = document.getElementById('slotTitle');
+      const typeSelect = document.getElementById('slotType');
+
+      urlInput.value = file.name;
+      if (!titleInput.value.trim()) {
+        titleInput.value = file.name.replace(/\.[^/.]+$/, '');
+      }
+      typeSelect.value = 'file';
+      event.target.value = '';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    /* Manual Save / Load JSON File */
+    function exportConfig() {
+      const backupPayload = {
+        ...state,
+        exportedAt: new Date().toISOString(),
+        savedRemainingSeconds: remainingClassSeconds,
+        breakTriggeredThisRun: breakTriggeredThisRun
+      };
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const dlAnchor = document.createElement('a');
+      const safeName = (state.sessionTag || 'session').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const dateStamp = new Date().toISOString().slice(0, 10);
+      dlAnchor.href = url;
+      dlAnchor.download = `bbc-hub-backup-${safeName}-${dateStamp}.json`;
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Setting terakhir disimpan ke file .JSON!');
+    }
+
+    function importConfig(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && Array.isArray(imported.slots)) {
+            while (imported.slots.length < TOTAL_SLOTS) imported.slots.push(null);
+            imported.slots = imported.slots.slice(0, TOTAL_SLOTS);
+            if (activeBgmBlobUrl) {
+              URL.revokeObjectURL(activeBgmBlobUrl);
+              activeBgmBlobUrl = null;
+            }
+            state = { ...defaultState, ...imported };
+            applySavedSettings();
+            if (typeof imported.savedRemainingSeconds === 'number' && imported.savedRemainingSeconds > 0 && imported.savedRemainingSeconds <= totalClassSeconds) {
+              remainingClassSeconds = imported.savedRemainingSeconds;
+              breakTriggeredThisRun = Boolean(imported.breakTriggeredThisRun);
+              updateTimerUI();
+            }
+            render();
+            showToast('Setting berhasil dimuat dari file JSON!');
+          } else {
+            alert('Format file JSON tidak valid.');
+          }
+        } catch (err) {
+          alert('Gagal membaca file JSON.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // Shortcut Ctrl+S / Cmd+S untuk manual Save JSON
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        exportConfig();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      document.getElementById('liveClock').textContent = timeStr;
+    }
+
+    function applySavedSettings() {
+      document.getElementById('themeSelect').value = state.theme || 'bbc';
+      changeTheme(state.theme || 'bbc');
+
+      const dur = String(state.durationMinutes || 60);
+      const durSelect = document.getElementById('durationSelect');
+      if ([...durSelect.options].some(o => o.value === dur)) {
+        durSelect.value = dur;
+      }
+      resetClassTimer();
+
+      const viewMode = state.viewMode || 'lg';
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewMode);
+      });
+
+      initBgmPlayer();
+    }
+
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.classList.remove('open');
+      });
+    });
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    applySavedSettings();
+    render();
+    setTimeout(adjustMainPadding, 60);
+  </script>
+</body>
+</html>

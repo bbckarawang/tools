@@ -509,7 +509,9 @@
 
         // Inisialisasi Icon Lucide & Aplikasi saat DOM siap (Tidak langsung membuka kamera)
         document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
             
             // Set nama file default dengan tanggal hari ini
             const now = new Date();
@@ -686,7 +688,7 @@
                     icon.setAttribute('data-lucide', 'zap-off');
                     icon.classList.remove('text-amber-400');
                 }
-                lucide.createIcons();
+                if (window.lucide) lucide.createIcons();
             } catch (e) {
                 showToast('Gagal mengubah status flash.', 'error');
             }
@@ -1259,16 +1261,13 @@
                     state.pages[i].ocrText = cleanText;
                     
                     if (state.pages.length > 1) {
-                        combinedText.push(`--- HALAMAN ${pageNum} ---
-${cleanText}`);
+                        combinedText.push(`--- HALAMAN ${pageNum} ---\n${cleanText}`);
                     } else {
                         combinedText.push(cleanText);
                     }
                 }
 
-                textarea.value = combinedText.join('
-
-');
+                textarea.value = combinedText.join('\n\n');
                 statusText.textContent = 'Ekstraksi teks selesai!';
                 percentText.textContent = '100%';
                 progressBar.style.width = '100%';
@@ -1351,8 +1350,7 @@ ${cleanText}`);
             try {
                 const { Document, Packer, Paragraph, TextRun } = window.docx;
 
-                const lines = textContent.split('
-');
+                const lines = textContent.split('\n');
                 const paragraphs = lines.map(line => {
                     const isPageDivider = line.startsWith('--- HALAMAN');
                     return new Paragraph({

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barcode & QR Code Studio Pro</title>
+  <!-- Library CDN: JsBarcode untuk Barcode Batang, QRCode Styling untuk QR Code dengan Logo & SVG -->
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+  <style>
+    :root {
+      --bg-body: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #10b981;
+      --success-hover: #059669;
+      --accent: #8b5cf6;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; transition: background-color 0.2s, border-color 0.2s; }
+    body {
+      background: var(--bg-body);
+      color: var(--text-main);
+      margin: 0;
+      padding: 24px 16px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+    .badge { background: var(--primary); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 99px; font-weight: 600; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* Tabs Mode */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      background: var(--bg-card);
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 16px 0;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .control-group { margin-bottom: 16px; }
+    label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary); }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .color-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    input[type="color"] {
+      border: none;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      background: transparent;
+      padding: 0;
+    }
+    .color-hex { font-size: 0.85rem; font-family: monospace; color: var(--text-main); }
+
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    /* Preview Box */
+    .preview-box {
+      background: #ffffff;
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: auto;
+      position: relative;
+    }
+    .preview-box svg, .preview-box canvas { max-width: 100%; height: auto; }
+
+    /* Action Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      color: #fff;
+    }
+    .btn-primary { background: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); }
+    .btn-success:hover { background: var(--success-hover); }
+    .btn-accent { background: var(--accent); grid-column: span 2; }
+    .btn-accent:hover { opacity: 0.92; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* History Chips */
+    .history-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .history-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      max-width: 180px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-chip:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* Bulk Mode */
+    .bulk-section { display: none; }
+    .bulk-section.active { display: block; }
+    .single-section.hidden { display: none; }
+
+    .bulk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .bulk-item {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      page-break-inside: avoid;
+    }
+    .bulk-item-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-top: 8px;
+      word-break: break-all;
+      color: #334155;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* Print Styles untuk Cetak Label Massal */
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .tabs, .no-print { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+      .bulk-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .bulk-item { border: 1px solid #94a3b8; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="brand">
+      <h1>Barcode & QR Studio</h1>
+      <span class="badge">PRO</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('single')" id="tab-single">Single Generator</button>
+    <button class="tab-btn" onclick="switchTab('bulk')" id="tab-bulk">Bulk / Cetak Massal</button>
+  </div>
+
+  <!-- ================= MODE 1: SINGLE GENERATOR ================= -->
+  <div id="single-view" class="single-section">
+    <div class="grid">
+      <!-- Panel Kiri: Pengaturan -->
+      <div class="card">
+        <div class="section-title">Pengaturan Kode</div>
+
+        <div class="control-group">
+          <label for="code-type">Jenis Kode</label>
+          <select id="code-type" onchange="handleTypeChange()">
+            <option value="qrcode">QR Code (Link URL, Teks Panjang, Wi-Fi, dll)</option>
+            <option value="barcode">Barcode Batang - CODE128 (SKU, Resi, Angka)</option>
+            <option value="ean13">Barcode Produk - EAN-13 (Khusus 12/13 Digit Angka)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="text-input">Isi Teks atau Link (Live Preview)</label>
+          <input type="text" id="text-input" value="https://github.com" placeholder="Ketik link atau teks di sini..." oninput="liveUpdate()">
+        </div>
+
+        <div class="row-2 control-group">
+          <div>
+            <label>Warna Kode</label>
+            <div class="color-picker-wrap">
+              <input type="color" id="fg-color" value="#000000" oninput="syncColorHex(); liveUpdate()">
+              <span class="color-hex" id="fg-hex">#000000</span>
+            </div>
+          </div>
+          <div>
+            <label>Warna Latar (Background)</label>
+            <div class="color-picker-wrap">
+              <input type="color" id="bg-color" value="#ffffff" oninput="syncColorHex(); liveUpdate()">
+              <span class="color-hex" id="bg-hex">#ffffff</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="size-slider">Ukuran / Resolusi: <span id="size-val">240</span>px</label>
+          <input type="range" id="size-slider" min="150" max="500" step="10" value="240" oninput="document.getElementById('size-val').textContent=this.value; liveUpdate()">
+        </div>
+
+        <div class="control-group" id="logo-group">
+          <label for="logo-input">Logo Tengah QR Code (Opsional)</label>
+          <div style="display:flex; gap:8px;">
+            <input type="file" id="logo-input" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:0.82rem; padding:7px;">
+            <button type="button" class="btn btn-outline" onclick="clearLogo()" style="padding:7px 12px; font-size:0.8rem;">Hapus</button>
+          </div>
+        </div>
+
+        <!-- Riwayat -->
+        <div class="control-group" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label style="margin:0;">Riwayat Terakhir (Tersimpan Lokal)</label>
+            <button onclick="clearHistory()" style="background:none; border:none; color:#ef4444; font-size:0.75rem; cursor:pointer; font-weight:600;">Bersihkan</button>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Preview & Export -->
+      <div class="card">
+        <div class="section-title">
+          <span>Live Preview</span>
+          <span id="status-badge" style="font-size:0.75rem; color:var(--success); font-weight:600;">● Siap</span>
+        </div>
+
+        <div class="preview-box" id="preview-container">
+          <div id="qr-output"></div>
+          <svg id="barcode-output" style="display:none;"></svg>
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-primary" onclick="downloadFile('png')">⬇ Download PNG</button>
+          <button class="btn btn-success" onclick="downloadFile('svg')">⬇ Download SVG (Vektor)</button>
+          <button class="btn btn-accent" onclick="copyToClipboard()">📋 Copy Gambar ke Clipboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODE 2: BULK GENERATOR ================= -->
+  <div id="bulk-view" class="bulk-section">
+    <div class="card no-print">
+      <div class="section-title">Generator Massal (Satu Baris = Satu Kode)</div>
+      <div class="row-2 control-group">
+        <div>
+          <label for="bulk-type">Jenis Kode Massal</label>
+          <select id="bulk-type" onchange="generateBulk()">
+            <option value="qrcode">QR Code</option>
+            <option value="barcode">Barcode Batang (CODE128)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end; gap:10px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="generateBulk()">Generate Semua</button>
+          <button class="btn btn-success" style="flex:1;" onclick="window.print()">🖨️ Cetak / Save PDF</button>
+        </div>
+      </div>
+      <div class="control-group" style="margin-bottom:0;">
+        <label for="bulk-input">Daftar Link atau Kode SKU (Pisahkan dengan Enter)</label>
+        <textarea id="bulk-input" rows="5" placeholder="Masukkan satu link atau kode per baris...">https://github.com
+SKU-2026-001
+SKU-2026-002
+https://example.com/promo</textarea>
+      </div>
+    </div>
+
+    <div class="bulk-grid" id="bulk-output-grid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Pesan notifikasi</div>
+
+<script>
+  let uploadedLogoDataUrl = null;
+  let qrCodeInstance = null;
+  let typingTimer = null;
+
+  // Inisialisasi QRCodeStyling
+  function initQR() {
+    qrCodeInstance = new QRCodeStyling({
+      width: 240,
+      height: 240,
+      type: "svg",
+      data: "https://github.com",
+      image: "",
+      dotsOptions: { color: "#000000", type: "rounded" },
+      backgroundOptions: { color: "#ffffff" },
+      imageOptions: { crossOrigin: "anonymous", margin: 6, imageSize: 0.35 }
+    });
+    qrCodeInstance.append(document.getElementById("qr-output"));
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2600);
+  }
+
+  function toggleTheme() {
+    const html = document.documentElement;
+    const btn = document.getElementById("theme-btn");
+    if (html.getAttribute("data-theme") === "light") {
+      html.setAttribute("data-theme", "dark");
+      btn.textContent = "☀️ Light Mode";
+      localStorage.setItem("theme", "dark");
+    } else {
+      html.setAttribute("data-theme", "light");
+      btn.textContent = "🌙 Dark Mode";
+      localStorage.setItem("theme", "light");
+    }
+  }
+
+  function switchTab(mode) {
+    document.getElementById("tab-single").classList.toggle("active", mode === "single");
+    document.getElementById("tab-bulk").classList.toggle("active", mode === "bulk");
+    document.getElementById("single-view").classList.toggle("hidden", mode !== "single");
+    document.getElementById("bulk-view").classList.toggle("active", mode === "bulk");
+    if (mode === "bulk") generateBulk();
+  }
+
+  function syncColorHex() {
+    document.getElementById("fg-hex").textContent = document.getElementById("fg-color").value;
+    document.getElementById("bg-hex").textContent = document.getElementById("bg-color").value;
+  }
+
+  function handleTypeChange() {
+    const type = document.getElementById("code-type").value;
+    document.getElementById("logo-group").style.display = type === "qrcode" ? "block" : "none";
+    liveUpdate();
+  }
+
+  function handleLogoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      uploadedLogoDataUrl = e.target.result;
+      liveUpdate();
+      showToast("Logo berhasil ditambahkan ke QR Code");
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function clearLogo() {
+    uploadedLogoDataUrl = null;
+    document.getElementById("logo-input").value = "";
+    liveUpdate();
+  }
+
+  function liveUpdate() {
+    clearTimeout(typingTimer);
+    renderCode();
+    // Simpan ke history setelah berhenti mengetik 1.2 detik
+    typingTimer = setTimeout(() => {
+      const val = document.getElementById("text-input").value.trim();
+      if (val) saveHistory(val);
+    }, 1200);
+  }
+
+  function renderCode() {
+    const type = document.getElementById("code-type").value;
+    const text = document.getElementById("text-input").value.trim() || " ";
+    const fg = document.getElementById("fg-color").value;
+    const bg = document.getElementById("bg-color").value;
+    const size = parseInt(document.getElementById("size-slider").value);
+
+    const qrDiv = document.getElementById("qr-output");
+    const barcodeSvg = document.getElementById("barcode-output");
+    const statusBadge = document.getElementById("status-badge");
+
+    if (type === "qrcode") {
+      qrDiv.style.display = "block";
+      barcodeSvg.style.display = "none";
+      qrCodeInstance.update({
+        width: size,
+        height: size,
+        data: text,
+        image: uploadedLogoDataUrl || "",
+        dotsOptions: { color: fg, type: "rounded" },
+        backgroundOptions: { color: bg }
+      });
+      statusBadge.textContent = "● QR Code Aktif";
+      statusBadge.style.color = "var(--success)";
+    } else {
+      qrDiv.style.display = "none";
+      barcodeSvg.style.display = "block";
+      try {
+        JsBarcode("#barcode-output", text, {
+          format: type === "ean13" ? "EAN13" : "CODE128",
+          lineColor: fg,
+          background: bg,
+          width: Math.max(1.5, size / 120),
+          height: Math.round(size * 0.42),
+          displayValue: true,
+          fontSize: 15,
+          margin: 12
+        });
+        statusBadge.textContent = "● Barcode Valid";
+        statusBadge.style.color = "var(--success)";
+      } catch (e) {
+        barcodeSvg.style.display = "none";
+        statusBadge.textContent = type === "ean13" ? "⚠ EAN-13 butuh 12/13 digit angka" : "⚠ Karakter tidak didukung";
+        statusBadge.style.color = "#ef4444";
+      }
+    }
+  }
+
+  // Export PNG atau SVG
+  function downloadFile(format) {
+    const type = document.getElementById("code-type").value;
+    const filename = `${type}-${Date.now()}`;
+
+    if (type === "qrcode") {
+      qrCodeInstance.download({ name: filename, extension: format });
+      showToast(`Mengunduh ${filename}.${format}`);
+    } else {
+      const svgEl = document.getElementById("barcode-output");
+      const serializer = new XMLSerializer();
+      const svgStr = serializer.serializeToString(svgEl);
+
+      if (format === "svg") {
+        const blob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+        triggerDownload(URL.createObjectURL(blob), `${filename}.svg`);
+      } else {
+        svgToPngCanvas(svgStr, (canvas) => {
+          triggerDownload(canvas.toDataURL("image/png"), `${filename}.png`);
+        });
+      }
+      showToast(`Mengunduh ${filename}.${format}`);
+    }
+  }
+
+  function triggerDownload(url, name) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function svgToPngCanvas(svgStr, callback) {
+    const img = new Image();
+    const svgBlob = new Blob([svgStr], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(svgBlob);
+    img.onload = function() {
+      const canvas = document.createElement("canvas");
+      canvas.width = img.width * 2; // Resolusi 2x lebih tajam
+      canvas.height = img.height * 2;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      callback(canvas);
+    };
+    img.src = url;
+  }
+
+  // Copy Gambar ke Clipboard
+  async function copyToClipboard() {
+    const type = document.getElementById("code-type").value;
+    try {
+      if (type === "qrcode") {
+        const blob = await qrCodeInstance.getRawData("png");
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        showToast("QR Code disalin ke Clipboard!");
+      } else {
+        const svgEl = document.getElementById("barcode-output");
+        const svgStr = new XMLSerializer().serializeToString(svgEl);
+        svgToPngCanvas(svgStr, (canvas) => {
+          canvas.toBlob(async (blob) => {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+            showToast("Barcode disalin ke Clipboard!");
+          });
+        });
+      }
+    } catch (err) {
+      showToast("Gagal menyalin. Pastikan dibuka via HTTPS/localhost.");
+    }
+  }
+
+  // Riwayat Lokal (localStorage)
+  function saveHistory(text) {
+    let history = JSON.parse(localStorage.getItem("barcode_history") || "[]");
+    history = history.filter(item => item !== text);
+    history.unshift(text);
+    if (history.length > 8) history.pop();
+    localStorage.setItem("barcode_history", JSON.stringify(history));
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const list = document.getElementById("history-list");
+    const history = JSON.parse(localStorage.getItem("barcode_history") || "[]");
+    if (history.length === 0) {
+      list.innerHTML = '<span style="font-size:0.78rem; color:var(--text-muted);">Belum ada riwayat.</span>';
+      return;
+    }
+    list.innerHTML = history.map(item => 
+      `<div class="history-chip" title="${item.replace(/"/g, '&quot;')}" onclick="applyHistory('${item.replace(/'/g, "\'")}')">${item}</div>`
+    ).join("");
+  }
+
+  function applyHistory(val) {
+    document.getElementById("text-input").value = val;
+    renderCode();
+  }
+
+  function clearHistory() {
+    localStorage.removeItem("barcode_history");
+    renderHistory();
+    showToast("Riwayat dibersihkan");
+  }
+
+  // Bulk Generator
+  function generateBulk() {
+    const lines = document.getElementById("bulk-input").value
+      .split("\n")
+      .map(l => l.trim())
+      .filter(l => l.length > 0);
+    const type = document.getElementById("bulk-type").value;
+    const grid = document.getElementById("bulk-output-grid");
+    grid.innerHTML = "";
+
+    lines.forEach((line, idx) => {
+      const card = document.createElement("div");
+      card.className = "bulk-item";
+
+      const codeWrap = document.createElement("div");
+      card.appendChild(codeWrap);
+
+      const label = document.createElement("div");
+      label.className = "bulk-item-label";
+      label.textContent = line;
+      card.appendChild(label);
+
+      grid.appendChild(card);
+
+      if (type === "qrcode") {
+        const qr = new QRCodeStyling({
+          width: 140,
+          height: 140,
+          type: "svg",
+          data: line,
+          dotsOptions: { color: "#000000", type: "rounded" },
+          backgroundOptions: { color: "#ffffff" }
+        });
+        qr.append(codeWrap);
+      } else {
+        const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        codeWrap.appendChild(svg);
+        try {
+          JsBarcode(svg, line, {
+            format: "CODE128",
+            width: 1.5,
+            height: 55,
+            displayValue: false,
+            margin: 4
+          });
+        } catch (e) {
+          codeWrap.innerHTML = '<span style="color:red;font-size:0.75rem;">Format tidak valid</span>';
+        }
+      }
+    });
+  }
+
+  // Boot
+  window.onload = () => {
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("theme-btn").textContent = "☀️ Light Mode";
+    }
+    initQR();
+    renderCode();
+    renderHistory();
+  };
+</script>
+
+</body>
+</html>
